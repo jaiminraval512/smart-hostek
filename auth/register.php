@@ -1,19 +1,30 @@
 <?php
 include "../sql/db.php"; 
+include "../sql/user_helper.php";
 session_start();
 
 if (isset($_POST['submit'])) {
-    extract($_POST);
-    $check_user = mysqli_query($cnn, "SELECT * FROM users WHERE student_id='$user_id'");
+    $user_id = mysqli_real_escape_string($cnn, $_POST['user_id']);
+    $user_name = mysqli_real_escape_string($cnn, $_POST['user_name']);
+    $email = mysqli_real_escape_string($cnn, $_POST['email']);
+    $mobile_number = mysqli_real_escape_string($cnn, $_POST['mobile_number']);
+    $password = mysqli_real_escape_string($cnn, $_POST['password']);
+
+    $idCol = users_col($cnn, ['student_id', 'user_id'], 'student_id');
+    $mobileCol = users_col($cnn, ['mobile', 'mobile_number', 'phone'], 'mobile');
+
+    $check_user = mysqli_query($cnn, "SELECT * FROM users WHERE `$idCol`='$user_id'");
     
     if(mysqli_num_rows($check_user) > 0) {
         $error = "Student ID already exists!";
     } else {
-        $insert = "INSERT INTO users(student_id,username,email,mobile,password) VALUES('$user_id','$user_name','$email','$mobile_number','$password')";
+        $insert = "INSERT INTO users(`$idCol`,username,email,`$mobileCol`,password) VALUES('$user_id','$user_name','$email','$mobile_number','$password')";
         $input = mysqli_query($cnn, $insert);
         if ($input) {
             header("Location:login.php?msg=success");
             exit();
+        } else {
+            $error = "Registration failed: " . mysqli_error($cnn);
         }
     }
 }

@@ -52,46 +52,34 @@ $per = $total > 0 ? round($present / $total * 100, 2) : 0;
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Attendance</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/style.css">
 
 <style>
-/* ------- FIXED ATTENDANCE CSS ------- */
-
+/* Page level tuning for attendance controls */
 .att-container{
-   padding:20px;
+   padding: 6px;
 }
 
-.att-summary{
-   display:flex;
-   gap:20px;
-   margin:15px 0;
+.att-filter {
+   margin: 14px 0;
 }
 
-.att-card{
-   width:180px;
-   padding:15px;
-   background:white;
-   text-align:center;
-   border-radius:12px;
-   box-shadow:0 5px 15px rgba(0,0,0,0.1);
+.att-filter form .btn {
+   min-height: 42px;
 }
 
-.att-filter{
-   background:#f8f8f8;
-   padding:12px;
-   border-radius:8px;
-   margin:10px 0;
-}
+.present{color:#15803d;font-weight:700}
+.absent{color:#dc2626;font-weight:700}
 
-.att-table{
-   width:100%;
-   margin-top:10px;
+@media (max-width: 768px) {
+   .att-container h2 {
+      font-size: 24px;
+   }
 }
-
-.present{color:green;font-weight:bold}
-.absent{color:red;font-weight:bold}
 
 </style>
 

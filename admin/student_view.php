@@ -1,5 +1,7 @@
 <?php
 include "../sql/db.php";
+include_once "../includes/app_config.php";
+include __DIR__ . "/includes/auth.php";
 
 if (!isset($_GET['id'])) {
     header("Location: view_students.php");
@@ -28,8 +30,9 @@ $data = mysqli_fetch_assoc($result);
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
     <div class="main_container">
-        <?php include "../admin/admin_sidebar.php"; ?>
+        <?php include "admin_sidebar.php"; ?>
 
         <div class="content_body">
             <header class="top_header profile_top">
@@ -47,7 +50,7 @@ $data = mysqli_fetch_assoc($result);
                         <p class="doc_label_top">Passport Photo</p>
                         <div class="profile_image_container">
                             <?php 
-                                $img_path = "/php/php_/uploads/students/" . $data['passport_photo']; 
+                                $img_path = student_upload_base_web() . "/" . $data['passport_photo']; 
                             ?>
                             <img src="<?php echo $img_path; ?>" alt="Profile" class="student_profile_img">
                         </div>
@@ -59,7 +62,7 @@ $data = mysqli_fetch_assoc($result);
                         <h3 class="card_title"><i class="fas fa-file-pdf"></i> Documents</h3>
                         <div class="doc_links">
                             <?php if(!empty($data['aadhar_card'])): ?>
-                                <a href="/php/php_/uploads/students/<?php echo $data['aadhar_card']; ?>" target="_blank" class="doc_item">
+                                <a href="<?php echo student_upload_base_web() . '/' . $data['aadhar_card']; ?>" target="_blank" class="doc_item">
                                     <i class="fas fa-id-card"></i> View Aadhaar Card <i class="fas fa-external-link-alt"></i>
                                 </a>
                             <?php else: ?>
@@ -67,7 +70,7 @@ $data = mysqli_fetch_assoc($result);
                             <?php endif; ?>
 
                             <?php if(!empty($data['marksheet'])): ?>
-                                <a href="/php/php_/uploads/students/<?php echo $data['marksheet']; ?>" target="_blank" class="doc_item">
+                                <a href="<?php echo student_upload_base_web() . '/' . $data['marksheet']; ?>" target="_blank" class="doc_item">
                                     <i class="fas fa-graduation-cap"></i> View Marksheet <i class="fas fa-external-link-alt"></i>
                                 </a>
                             <?php else: ?>

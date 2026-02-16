@@ -1,5 +1,6 @@
 <?php
 include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 
 $q = mysqli_query($cnn, "
 SELECT sf.*, sa.full_name
@@ -20,8 +21,9 @@ WHERE sf.status='pending'
 </head>
 
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
     <div class="main_container">
-        <?php include "../admin/admin_sidebar.php"; ?>
+        <?php include "admin_sidebar.php"; ?>
         
         <div class="content_body">
             <header class="top_header">
@@ -46,7 +48,7 @@ WHERE sf.status='pending'
                         <tr>
                             <td><strong><?php echo $row['full_name']; ?></strong></td>
                             <td>#<?php echo $row['student_id']; ?></td>
-                            <td class="amount">₹<?php echo $row['fixed_fee']; ?></td>
+                            <td class="amount">&#8377;<?php echo $row['fixed_fee']; ?></td>
                             <td>
                                 <span class="badge <?php echo $row['payment_mode']; ?>">
                                     <?php echo strtoupper($row['payment_mode']); ?>
@@ -75,3 +77,4 @@ WHERE sf.status='pending'
     </div>
 </body>
 </html>
+

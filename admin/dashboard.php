@@ -1,5 +1,6 @@
 <?php
-$cnn = mysqli_connect("localhost", "root", "", "smart-hostel") or die("Database Connection Failed");
+include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 
 // 1. Fetch System Counts
 $u_res = mysqli_query($cnn, "SELECT COUNT(*) as t FROM users");
@@ -31,6 +32,7 @@ $recent_students = mysqli_query($cnn, "SELECT student_id, full_name FROM student
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<?php include __DIR__ . "/includes/header.php"; ?>
 
 <div class="main_container">
     <?php include "admin_sidebar.php"; ?>
@@ -45,7 +47,7 @@ $recent_students = mysqli_query($cnn, "SELECT student_id, full_name FROM student
         </header>
 
         <div class="stats-grid">
-            <a href="manage_users.php" class="stat-card">
+            <a href="view_students.php" class="stat-card">
                 <div class="card-icon"><i class="fas fa-users"></i></div>
                 <div class="card-info">
                     <span class="label">System Users</span>
@@ -53,7 +55,7 @@ $recent_students = mysqli_query($cnn, "SELECT student_id, full_name FROM student
                 </div>
             </a>
 
-            <a href="view_student.php" class="stat-card">
+            <a href="view_students.php" class="stat-card">
                 <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
                 <div class="card-info">
                     <span class="label">Total Students</span>

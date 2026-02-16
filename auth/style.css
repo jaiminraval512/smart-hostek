@@ -13,12 +13,13 @@ body.auth-body{
     justify-content:center;
     align-items:center;
     background:#eef2f7;
+    padding:16px;
 }
 
 /* Smaller Card */
 .auth-container{
-    width:760px;      /* reduced width */
-    min-height:460px; /* reduced height */
+    width:min(920px, 100%);
+    min-height:520px;
     background:#fff;
     border-radius:16px;
     display:flex;
@@ -183,5 +184,46 @@ form{
 
     .input-grid{
         flex-direction:column;
+    }
+}
+
+.auth-role-select {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.auth-role-select label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #444;
+    font-weight: 600;
+}
+
+.auth-role-select input[type="radio"] {
+    transform: translateY(-1px);
+}
+
+@media (max-width:900px){
+    .auth-container{
+        flex-direction:column;
+        width:min(560px, 100%);
+        min-height:auto;
+    }
+
+    .auth-info-box,
+    .auth-form-box{
+        width:100%;
+    }
+
+    .auth-info-box{
+        padding:22px 18px;
+    }
+
+    .auth-form-box{
+        padding:22px 18px;
     }
 }

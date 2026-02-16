@@ -1,7 +1,8 @@
 
 <?php
 
-$cnn = mysqli_connect("localhost", "root", "", "smart-hostel");
+include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 
 
 
@@ -47,9 +48,10 @@ if (!$res) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
 
     <div class="main_container">
-        <?php include "../admin/admin_sidebar.php"; ?>
+        <?php include "admin_sidebar.php"; ?>
 
         <div class="content_body">
             <header class="top_header">

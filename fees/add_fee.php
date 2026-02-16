@@ -3,11 +3,17 @@ include "../includes/header.php";
 include "../sql/db.php";
 
 if (!isset($_SESSION['student_id'])) {
-    header("Location: ../auth/Login.php");
+    header("Location: ../auth/login.php");
     exit;
 }
 
 $student_id = $_SESSION['student_id'];
+
+$admission_q = mysqli_query($cnn, "SELECT student_id FROM student_admission WHERE student_id='" . mysqli_real_escape_string($cnn, $student_id) . "' LIMIT 1");
+if (!$admission_q || mysqli_num_rows($admission_q) === 0) {
+    echo "<script>alert('Please submit admission form first.'); window.location.href='../students/add_student.php';</script>";
+    exit;
+}
 
 $q = mysqli_query($cnn, "SELECT * FROM student_fees WHERE student_id='$student_id'");
 $fee = mysqli_fetch_assoc($q);
@@ -47,6 +53,8 @@ if ($fee['status'] == 'pending') {
 <html>
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pay Fees</title>
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">

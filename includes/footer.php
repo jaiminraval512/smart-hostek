@@ -1,26 +1,26 @@
+<?php include_once __DIR__ . "/app_config.php"; ?>
  <footer>
 
      <div class="footer-container">
 
 
          <div class="footer-about">
-             <img src="/php/php_/smart-hostel/assets/images/white_logo.png
-" alt="logo">
+             <img src="<?php echo app_url('assets/images/white_logo.png'); ?>" alt="logo">
 
 
          </div>
 
          <div class="usefull-link">
              <ul class="ul">
-                 <li><a href="">Privacy Policy</a></li>
-                 <li><a href="">Terms & Conditions</a></li>
-                 <li><a href="">Help / Support</a></li>
-                 <li><a href="">FAQ</a></li>
-                 <li><a href="">About</a></li>
-                 <li><a href="">Facilities</a></li>
-                 <li><a href="">Contact</a></li>
-                 <li><a href="">Register</a></li>
-                 <li><a href="">Login</a></li>
+                 <li><a href="<?php echo app_url('index.php#about-section'); ?>">Privacy Policy</a></li>
+                 <li><a href="<?php echo app_url('index.php#about-section'); ?>">Terms & Conditions</a></li>
+                 <li><a href="<?php echo app_url('complaint.php'); ?>">Help / Support</a></li>
+                 <li><a href="<?php echo app_url('weekly_menu.php'); ?>">FAQ</a></li>
+                 <li><a href="<?php echo app_url('index.php#about-section'); ?>">About</a></li>
+                 <li><a href="<?php echo app_url('index.php#facilities-section'); ?>">Facilities</a></li>
+                 <li><a href="<?php echo app_url('index.php#contact-us'); ?>">Contact</a></li>
+                 <li><a href="<?php echo app_url('auth/register.php'); ?>">Register</a></li>
+                 <li><a href="<?php echo app_url('auth/login.php'); ?>">Login</a></li>
              </ul>
          </div>
          <div class="footer-contact" id="contact-us">

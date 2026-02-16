@@ -1,13 +1,6 @@
 <?php
-session_start();
-
-$cnn = mysqli_connect("localhost", "root", "", "smart-hostel") or die("not connect");
-
-/* ---------- ADMIN SECURITY ---------- */
-// if(!isset($_SESSION['admin'])){
-//     header("Location: ../auth/login.php");
-//     exit();
-// }
+include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 date_default_timezone_set('Asia/Kolkata');
 $today = date('Y-m-d');
 
@@ -62,6 +55,7 @@ if (isset($_POST['save'])) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
     <div class="main_container">
         <?php include 'admin_sidebar.php'; ?>
 

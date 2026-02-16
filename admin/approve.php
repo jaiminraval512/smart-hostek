@@ -1,14 +1,15 @@
 <?php
- // yaha aapka connection file
-$cnn = mysqli_connect("localhost", "root", "", "smart-hostel");
-$id = $_GET['id'];
+include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 
-mysqli_query($cnn,
-"UPDATE student_leave
- SET status='Approved'
- WHERE id='$id'");
+if (!isset($_GET['id'])) {
+    header("Location: leave_manage.php");
+    exit;
+}
+
+$id = mysqli_real_escape_string($cnn, $_GET['id']);
+mysqli_query($cnn, "UPDATE student_leave SET status='Approved' WHERE id='$id'");
 
 header("Location: leave_manage.php");
 exit;
 ?>
-

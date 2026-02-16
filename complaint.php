@@ -3,7 +3,7 @@ include "includes/header.php";
 include "sql/db.php"; 
 
 if (!isset($_SESSION['student_id'])) {
-    header("Location: ../auth/login.php");
+    header("Location: auth/login.php");
     exit;
 }
 $sid = $_SESSION['student_id'];
@@ -24,6 +24,7 @@ $my_comps = mysqli_query($cnn, "SELECT * FROM student_complaints WHERE student_i
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaint Center | Smart Hostel</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">

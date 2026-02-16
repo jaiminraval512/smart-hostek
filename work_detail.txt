@@ -259,3 +259,31 @@ Today, I completed the remaining CSS work for the project. I applied CSS to all 
 This helped in improving the overall look and consistency of the website. After these changes, all the pages now have a proper design and a better user interface.
 -------------------------------------------------------------------------------------------------
 
+day 33: 11 feb 
+Today, I started working on making the hostel menu dynamic. I began planning how the menu data can be managed from the database instead of keeping it static in the code.
+
+This will allow the admin to update the menu easily whenever required, without changing the HTML files manually. It is an important step toward making the system more flexible and easy to manage.
+
+----------------------------------------------------------------------------------------------
+day 34 : 12 feb 
+
+
+Today, I worked on the Complaints module of the hostel management system. I created a complaints page on the student side, where students can register their complaints related to hostel facilities.
+
+Along with this, I also created a complaints section on the admin side, where the admin can view and manage the complaints submitted by students. This feature helps in maintaining proper communication between students and the hostel administration.
+------------------------------------------------------------------------------------------------
+Day 35 :13 feb
+
+Today, I worked on the Rooms page on the student side of the website. On this page, students can view information about hostel rooms, such as how many beds are available in a room and how many students are already staying in that room.
+
+I also added a room details option, so when a student clicks on it, complete details of the selected room are displayed. This helps students understand room availability and details clearly before taking admission.
+-----------------------------------------------------------------------------------------------
+Day 36 :14 feb 
+
+Today, I worked on improving the login system. Earlier, the login page did not have a forgot password option, so I added this feature.
+
+This allows users to recover their account if they forget their password. This improvement makes the login system more user-friendly and secure.
+
+Along with this, I reviewed the newly added modules to ensure they are properly connected and working smoothly.
+
+--------------------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 <?php
 include "../sql/db.php"; 
+include __DIR__ . "/includes/auth.php";
 
 // Update Action Logic
 if (isset($_POST['update_action'])) {
@@ -23,11 +24,13 @@ $all_comps = mysqli_query($cnn, "SELECT c.*, s.full_name, s.room_number
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin | Complaint Management</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
     <div class="main_container" id="admin-comp-layout">
         <?php include "admin_sidebar.php"; ?>
 

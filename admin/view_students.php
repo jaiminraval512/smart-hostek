@@ -1,5 +1,6 @@
 <?php
 include "../sql/db.php";
+include __DIR__ . "/includes/auth.php";
 
 $sql = "SELECT full_name, student_id, room_number
         FROM student_admission";
@@ -21,9 +22,10 @@ if (!$result) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include __DIR__ . "/includes/header.php"; ?>
 
     <div class="main_container">
-        <?php include "../admin/admin_sidebar.php"; ?>
+        <?php include "admin_sidebar.php"; ?>
 
         <div class="content_body">
             <header class="top_header">
